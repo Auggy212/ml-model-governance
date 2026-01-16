@@ -1,75 +1,128 @@
-# React + TypeScript + Vite
+# ML Model Governance Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern React application for training machine learning models and generating comprehensive governance artifacts including model cards, risk registers, and ethical considerations.
 
-Currently, two official plugins are available:
+![ML Governance Dashboard](https://img.shields.io/badge/React-18-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue) ![Vite](https://img.shields.io/badge/Vite-7-purple)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+### 🚀 Upload Any Dataset
+- Drag & drop CSV file upload
+- Automatic column type detection (numeric/categorical)
+- Data preview with validation
+- Target column selection with distribution analysis
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+### 🤖 Train ML Models
+- **Logistic Regression** - Interpretable baseline model
+- **Random Forest** - Ensemble method with feature importance
+- **Gradient Boosting** - High-performance ensemble
+- All models run entirely in the browser - no backend required!
 
-Note: This will impact Vite dev & build performances.
+### 📊 Performance Metrics
+- Accuracy, Precision, Recall, F1 Score, AUC-ROC
+- Interactive confusion matrix
+- Feature importance visualization
+- Subgroup fairness analysis
 
-## Expanding the ESLint configuration
+### ⚠️ Dynamic Risk Register
+- 8 risk categories with RPN (Risk Priority Number) scoring
+- Risks calculated based on actual model performance
+- Dynamic descriptions and mitigation strategies
+- Sorted by priority (highest RPN first)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### ✅ Mitigation Actions
+- Actionable steps for each identified risk
+- Progress tracking (Completed, Automated, In Progress, Pending)
+- Priority recommendations for high-risk items
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 📋 Model Card Generation
+- Auto-generated model documentation
+- Training data description
+- Limitations based on actual performance
+- Monitoring plan with baseline thresholds
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 🔍 Ethical Considerations
+- Fairness & bias analysis
+- Demographic parity assessment
+- AI principles compliance checklist
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Getting Started
+
+### Prerequisites
+- Node.js 18+
+- npm or yarn
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/Auggy212/ml-model-governance.git
+cd ml-model-governance
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Usage
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. Open http://localhost:5173 in your browser
+2. Upload a CSV file with your dataset
+3. Select the target column (what to predict)
+4. Choose a model type (Logistic Regression, Random Forest, or Gradient Boosting)
+5. Optionally select columns for fairness subgroup analysis
+6. Click "Train Model & Generate Governance Artifacts"
+7. Explore the generated dashboard!
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## CSV Format Requirements
+
+Your CSV should have:
+- A header row with column names
+- At least 10 data rows
+- A target column with at least 2 unique values (for binary classification)
+
+Example:
+```csv
+age,income,education,purchased
+25,50000,Bachelor,0
+35,75000,Master,1
+45,60000,Bachelor,0
 ```
+
+## Tech Stack
+
+- **React 18** - UI framework
+- **TypeScript** - Type safety
+- **Vite** - Build tool
+- **Recharts** - Data visualization
+- **Lucide React** - Icons
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── DataUpload.tsx       # CSV upload & configuration
+│   ├── ExecutiveSummary.tsx # Overview dashboard
+│   ├── ModelCard.tsx        # Model documentation
+│   ├── PerformanceMetrics.tsx # Charts & metrics
+│   ├── RiskRegister.tsx     # Risk assessment table
+│   ├── MitigationActions.tsx # Action items
+│   └── EthicalConsiderations.tsx # Fairness analysis
+├── context/
+│   └── ModelContext.tsx     # Global state management
+├── utils/
+│   └── mlEngine.ts          # ML algorithms implementation
+└── types/
+    └── index.ts             # TypeScript interfaces
+```
+
+## License
+
+MIT License - feel free to use for educational and commercial purposes.
+
+## Author
+
+Built with ❤️ for AI governance and responsible ML practices.
